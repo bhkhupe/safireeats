@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safire Eats | Waterfall</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --cream: #f5f0e8;
+    --paper: #e9e0d4;
+    --black: #151310;
+    --brown: #40372f;
+    --gold: #ad8754;
+    --muted: #777068;
+    --white: #fff;
+    --line: rgba(21,19,16,.18);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--cream);
+    color: var(--black);
+    font-family: "DM Sans", sans-serif;
+    font-weight: 300;
+    transition: background .4s, color .4s;
+}
+
+body.dark {
+    --cream: #11100e;
+    --paper: #1d1a17;
+    --black: #f4eee5;
+    --brown: #d9d0c5;
+    --muted: #a49d95;
+    --line: rgba(244,238,229,.2);
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.navbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 28px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #fff;
+}
+
+.logo {
+    color: inherit;
+    text-decoration: none;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 38px;
+    letter-spacing: 3px;
+    line-height: .7;
+    font-weight: 600;
+}
+
+.logo small {
+    display: block;
+    text-align: center;
+    font-family: "DM Sans", sans-serif;
+    font-size: 7px;
+    letter-spacing: 5px;
+    margin-top: 8px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+.nav-links a {
+    color: inherit;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 10px;
+    transition: opacity .3s;
+}
+
+.nav-links a:hover {
+    opacity: .6;
+}
+
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.language {
+    background: transparent;
+    color: inherit;
+    border: 0;
+    outline: 0;
+    font-family: "DM Sans", sans-serif;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.theme-toggle,
+.menu-toggle {
+    background: transparent;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.menu-toggle {
+    display: none;
+}
+
+/* =========================
+   MOBILE MENU
+========================= */
+
+.mobile-menu {
+    position: fixed;
+    inset: 0;
+    background: #171512;
+    z-index: 3000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    transform: translateY(-100%);
+    transition: transform .5s ease;
+}
+
+.mobile-menu.active {
+    transform: translateY(0);
+}
+
+.mobile-menu a {
+    color: #fff;
+    text-decoration: none;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 42px;
+}
+
+.close-menu {
+    position: absolute;
+    top: 20px;
+    right: 7%;
+    color: #fff;
+    background: none;
+    border: 0;
+    font-size: 38px;
+    cursor: pointer;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    padding: 8%;
+    overflow: hidden;
+    color: #fff;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(0,0,0,.72), rgba(0,0,0,.12)),
+        linear-gradient(0deg, rgba(0,0,0,.6), transparent 60%),
+        url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2200&q=90")
+        center/cover;
+    animation: heroZoom 12s ease forwards;
+}
+
+@keyframes heroZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.06); }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+}
+
+.eyebrow,
+.section-eyebrow {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(72px, 10vw, 145px);
+    line-height: .78;
+    font-weight: 400;
+    margin-bottom: 35px;
+}
+
+.hero h1 em {
+    font-style: italic;
+}
+
+.hero-description {
+    max-width: 500px;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 32px;
+}
+
+.primary-button,
+.reserve-button {
+    display: inline-block;
+    padding: 17px 29px;
+    background: #fff;
+    color: #171512;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 9px;
+    transition: .3s;
+}
+
+.primary-button:hover,
+.reserve-button:hover {
+    transform: translateY(-3px);
+}
+
+.hero-scroll {
+    position: absolute;
+    right: 5%;
+    bottom: 35px;
+    z-index: 3;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* =========================
+   GENERAL
+========================= */
+
+.section {
+    padding: 130px 7%;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 60px;
+    margin-bottom: 65px;
+}
+
+.section-title {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 400;
+    font-size: clamp(60px, 7vw, 100px);
+    line-height: .85;
+}
+
+.section-title em {
+    font-style: italic;
+}
+
+.section-intro {
+    max-width: 410px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+    align-self: flex-end;
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.introduction {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 700px;
+}
+
+.intro-image {
+    background:
+        url("https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1500&q=90")
+        center/cover;
+}
+
+.intro-content {
+    background: var(--paper);
+    padding: 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.intro-content p:not(.section-eyebrow) {
+    color: var(--muted);
+    max-width: 480px;
+    font-size: 14px;
+    line-height: 2;
+    margin-top: 28px;
+}
+
+.text-button {
+    color: var(--black);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 9px;
+    border-bottom: 1px solid var(--black);
+    padding-bottom: 8px;
+    width: max-content;
+    margin-top: 30px;
+}
+
+/* =========================
+   MENU PAGE / SECTION
+========================= */
+
+.menu-page {
+    min-height: 100vh;
+    padding: 150px 7% 120px;
+    background: var(--black);
+    color: var(--cream);
+}
+
+.menu-page .section-eyebrow {
+    color: #aaa39a;
+}
+
+.menu-page .section-intro {
+    color: #aaa39a;
+}
+
+.menu-tabs {
+    display: flex;
+    gap: 32px;
+    border-bottom: 1px solid rgba(255,255,255,.2);
+    margin-bottom: 45px;
+}
+
+.menu-tab {
+    background: none;
+    border: 0;
+    color: #918b84;
+    padding: 0 0 16px;
+    cursor: pointer;
+    font-family: "DM Sans", sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.menu-tab.active {
+    color: #fff;
+    border-bottom: 1px solid #fff;
+}
+
+.menu-content {
+    display: none;
+}
+
+.menu-content.active {
+    display: block;
+}
+
+.menu-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 30px;
+    padding: 26px 0;
+    border-bottom: 1px solid rgba(255,255,255,.13);
+}
+
+.menu-item h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 29px;
+    font-weight: 500;
+}
+
+.menu-item p {
+    color: #aaa39a;
+    max-width: 650px;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 7px;
+}
+
+.menu-price {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 24px;
+}
+
+/* =========================
+   FEATURED DISHES
+========================= */
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.food-card {
+    position: relative;
+    height: 520px;
+    overflow: hidden;
+    color: #fff;
+}
+
+.food-card-image {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: transform .7s ease;
+}
+
+.food-card:hover .food-card-image {
+    transform: scale(1.07);
+}
+
+.food-one {
+    background-image: url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=90");
+}
+
+.food-two {
+    background-image: url("https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=90");
+}
+
+.food-three {
+    background-image: url("https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1000&q=90");
+}
+
+.food-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 30%, rgba(0,0,0,.85));
+}
+
+.food-card-content {
+    position: absolute;
+    z-index: 2;
+    left: 28px;
+    right: 28px;
+    bottom: 28px;
+}
+
+.food-card-content span {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.food-card-content h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 37px;
+    font-weight: 400;
+    margin-top: 8px;
+}
+
+/* =========================
+   GALLERY
+========================= */
+
+.gallery {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr .8fr;
+    grid-template-rows: 330px 330px;
+    gap: 15px;
+}
+
+.gallery-item {
+    background-size: cover;
+    background-position: center;
+}
+
+.gallery-large {
+    grid-row: span 2;
+    background-image: url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1400&q=90");
+}
+
+.gallery-two {
+    background-image: url("https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1000&q=90");
+}
+
+.gallery-three {
+    background-image: url("https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1000&q=90");
+}
+
+.gallery-four {
+    background-image: url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=90");
+}
+
+.gallery-five {
+    background-image: url("https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=90");
+}
+
+/* =========================
+   RESERVATION
+========================= */
+
+.reservation {
+    background: var(--paper);
+    text-align: center;
+    padding: 150px 7%;
+}
+
+.reservation .section-title {
+    max-width: 800px;
+    margin: auto;
+}
+
+.reservation-text {
+    max-width: 500px;
+    margin: 30px auto;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.reserve-button {
+    background: var(--black);
+    color: var(--cream);
+}
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 650px;
+}
+
+.contact-info {
+    padding: 100px 10%;
+}
+
+.contact-info > p:not(.section-eyebrow) {
+    max-width: 470px;
+    margin-top: 25px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.contact-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 45px;
+    margin-top: 50px;
+}
+
+.contact-details div {
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.contact-details strong {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+}
+
+.map {
+    min-height: 600px;
+}
+
+.map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    filter: grayscale(100%);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #11100e;
+    color: #fff;
+    padding: 70px 7% 25px;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #36332f;
+    padding-bottom: 50px;
+}
+
+.footer-top p {
+    color: #999;
+    font-size: 11px;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 25px;
+    color: #777;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.footer-bottom a {
+    color: #aaa;
+    text-decoration: none;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:850px) {
+
+    .navbar {
+        padding: 20px 5%;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .hero {
+        padding: 8% 6%;
+    }
+
+    .hero h1 {
+        font-size: 70px;
+    }
+
+    .section {
+        padding: 90px 6%;
+    }
+
+    .section-header {
+        display: block;
+        margin-bottom: 50px;
+    }
+
+    .section-intro {
+        margin-top: 25px;
+    }
+
+    .introduction {
+        grid-template-columns: 1fr;
+    }
+
+    .intro-image {
+        height: 500px;
+    }
+
+    .intro-content {
+        padding: 80px 8%;
+    }
+
+    .food-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .food-card {
+        height: 480px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 300px 300px 300px;
+    }
+
+    .gallery-large {
+        grid-column: span 2;
+        grid-row: auto;
+    }
+
+    .contact {
+        grid-template-columns: 1fr;
+    }
+
+    .map {
+        height: 450px;
+    }
+
+    .footer-top,
+    .footer-bottom {
+        display: block;
+    }
+
+    .footer-top p {
+        margin-top: 25px;
+    }
+
+    .footer-bottom span,
+    .footer-bottom a {
+        display: block;
+        margin-top: 15px;
+    }
+}
+
+@media(max-width:500px) {
+
+    .hero h1 {
+        font-size: 58px;
+    }
+
+    .menu-item {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .gallery {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: 350px 250px 250px 250px 250px;
+    }
+
+    .gallery-large {
+        grid-column: auto;
+    }
+
+    .menu-tabs {
+        gap: 18px;
+        overflow-x: auto;
+    }
+
+    .menu-tab {
+        white-space: nowrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<header class="navbar">
+
+    <a href="#home" class="logo">
+        SAFIRE
+        <small>EATS</small>
+    </a>
+
+    <nav class="nav-links">
+
+        <a href="#about"
+           data-en="About"
+           data-zu="Mayelana"
+           data-af="Oor Ons">
+           About
+        </a>
+
+        <a href="#menu"
+           data-en="Menu"
+           data-zu="Imenyu"
+           data-af="Spyskaart">
+           Menu
+        </a>
+
+        <a href="#gallery"
+           data-en="Gallery"
+           data-zu="Izithombe"
+           data-af="Galery">
+           Gallery
+        </a>
+
+        <a href="#contact"
+           data-en="Contact"
+           data-zu="Xhumana"
+           data-af="Kontak">
+           Contact
+        </a>
+
+    </nav>
+
+    <div class="nav-controls">
+
+        <select id="language" class="language">
+            <option value="en">EN</option>
+            <option value="zu">ZU</option>
+            <option value="af">AF</option>
+        </select>
+
+        <button id="themeToggle" class="theme-toggle">
+            ☾
+        </button>
+
+        <button id="menuToggle" class="menu-toggle">
+            ☰
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- =========================
+     MOBILE MENU
+========================= -->
+
+<div class="mobile-menu" id="mobileMenu">
+
+    <button class="close-menu" id="closeMenu">
+        ×
+    </button>
+
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reservation">Reservations</a>
+    <a href="#contact">Contact</a>
+
+</div>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-bg"></div>
+
+    <div class="hero-content">
+
+        <p class="eyebrow"
+           data-en="Waterfall · Johannesburg"
+           data-zu="Waterfall · Johannesburg"
+           data-af="Waterfall · Johannesburg">
+           Waterfall · Johannesburg
+        </p>
+
+        <h1
+            data-en="Good food.<br><em>Beautiful moments.</em>"
+            data-zu="Ukudla okumnandi.<br><em>Izikhathi ezinhle.</em>"
+            data-af="Goeie kos.<br><em>Mooi oomblikke.</em>">
+
+            Good food.<br>
+            <em>Beautiful moments.</em>
+
+        </h1>
+
+        <p class="hero-description"
+           data-en="A contemporary dining experience in the heart of Waterfall. Thoughtful plates, warm hospitality and an atmosphere made for lingering."
+           data-zu="Indawo yesimanje yokudla enhliziyweni yase-Waterfall. Ukudla okwenziwe ngokucophelela, ukwamukela okufudumele nesimo esenza ufuna ukuhlala isikhathi eside."
+           data-af="’n Hedendaagse eetervaring in die hart van Waterfall. Deurdagte disse, warm gasvryheid en ’n atmosfeer om in te kuier.">
+
+            A contemporary dining experience in the heart of Waterfall.
+            Thoughtful plates, warm hospitality and an atmosphere made for lingering.
+
+        </p>
+
+        <a href="#reservation"
+           class="primary-button"
+           data-en="Reserve a Table"
+           data-zu="Bhuka Itafula"
+           data-af="Bespreek ’n Tafel">
+
+            Reserve a Table
+
+        </a>
+
+    </div>
+
+    <div class="hero-scroll">
+        SCROLL ↓
+    </div>
+
+</section>
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section class="introduction" id="about">
+
+    <div class="intro-image"></div>
+
+    <div class="intro-content">
+
+        <p class="section-eyebrow"
+           data-en="Welcome to Safire Eats"
+           data-zu="Siyakwamukela e-Safire Eats"
+           data-af="Welkom by Safire Eats">
+
+            Welcome to Safire Eats
+
+        </p>
+
+        <h2 class="section-title"
+            data-en="A table worth<br><em>gathering around.</em>"
+            data-zu="Itafula elifanele<br><em>ukuhlangana kulo.</em>"
+            data-af="’n Tafel om<br><em>rondom saam te kuier.</em>">
+
+            A table worth<br>
+            <em>gathering around.</em>
+
+        </h2>
+
+        <p
+            data-en="Safire Eats brings together contemporary dining, generous hospitality and a relaxed Waterfall atmosphere. Our menu celebrates familiar flavours with a modern touch."
+            data-zu="I-Safire Eats ihlanganisa ukudla kwesimanje, ukwamukela ngobubele nesimo esikhululekile sase-Waterfall. Imenyu yethu igubha ukunambitheka okujwayelekile ngendlela yesimanje."
+            data-af="Safire Eats kombineer moderne eetkuns, ruim gasvryheid en ’n ontspanne Waterfall-atmosfeer. Ons spyskaart vier bekende geure met ’n moderne aanslag.">
+
+            Safire Eats brings together contemporary dining,
+            generous hospitality and a relaxed Waterfall atmosphere.
+            Our menu celebrates familiar flavours with a modern touch.
+
+        </p>
+
+        <a href="#menu"
+           class="text-button"
+           data-en="Explore Our Menu →"
+           data-zu="Buka Imenyu Yethu →"
+           data-af="Verken Ons Spyskaart →">
+
+            Explore Our Menu →
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     MENU
+========================= -->
+
+<section class="menu-page" id="menu">
+
+    <div class="section-header">
+
+        <div>
+
+            <p class="section-eyebrow">
+                SAFIRE EATS
+            </p>
+
+            <h2 class="section-title"
+                data-en="Our<br><em>Menu.</em>"
+                data-zu="Imenyu<br><em>Yethu.</em>"
+                data-af="Ons<br><em>Spyskaart.</em>">
+
+                Our<br>
+                <em>Menu.</em>
+
+            </h2>
+
+        </div>
+
+        <p class="section-intro"
+           data-en="A carefully curated menu inspired by fresh ingredients, South African flavours and contemporary dining."
+           data-zu="Imenyu ekhethwe ngokucophelela ekhuthazwa izithako ezintsha, ukunambitheka kwaseNingizimu Afrika nokudla kwesimanje."
+           data-af="’n Noukeurig saamgestelde spyskaart geïnspireer deur vars bestanddele, Suid-Afrikaanse geure en moderne eetkuns.">
+
+            A carefully curated menu inspired by fresh ingredients,
+            South African flavours and contemporary dining.
+
+        </p>
+
+    </div>
+
+
+    <div class="menu-tabs">
+
+        <button class="menu-tab active" data-menu="mains">
+            Mains
+        </button>
+
+        <button class="menu-tab" data-menu="starters">
+            Starters
+        </button>
+
+        <button class="menu-tab" data-menu="desserts">
+            Desserts
+        </button>
+
+        <button class="menu-tab" data-menu="drinks">
+            Drinks
+        </button>
+
+    </div>
+
+
+    <div class="menu-content active" id="mains">
+
+        <div class="menu-item">
+            <div>
+                <h3>Safire Grilled Chicken</h3>
+                <p>Charred chicken, roasted vegetables, herb jus and crispy potatoes.</p>
+            </div>
+            <div class="menu-price">R165</div>
+        </div>
+
+        <div class="menu-item">
+            <div>
+                <h3>Waterfall Beef Fillet</h3>
+                <p>Premium beef fillet, truffle mash, seasonal greens and red wine reduction.</p>
+            </div>
+            <div class="menu-price">R245</div>
+        </div>
+
+        <div class="menu-item">
+            <div>
+                <h3>Creamy Garlic Prawn Pasta</h3>
+                <p>Fresh prawns, linguine, garlic, parmesan and delicate cream sauce.</p>
+            </div>
+            <div class="menu-price">R195</div>
+        </div>
+
+        <div class="menu-item">
+            <div>
+                <h3>Safire Burger</h3>
+                <p>Prime beef patty, mature cheddar, caramelised onion, house sauce and fries.</p>
+            </div>
+            <div class="menu-price">R155</div>
+        </div>
+
+    </div>
+
+
+    <div class="menu-content" id="starters">
+
+        <div class="menu-item">
+            <div>
+                <h3>Truffle Arancini</h3>
+                <p>Crispy risotto bites, parmesan and herb aioli.</p>
+            </div>
+            <div class="menu-price">R95</div>
+        </div>
+
+        <div class="menu-item">
+            <div>
+                <h3>Calamari</h3>
+                <p>Lightly fried calamari, lemon, herbs and homemade aioli.</p>
+            </div>
+            <div class="menu-price">R110</div>
+        </div>
+
+        <div class="menu-item">
+            <div>
+                <h3>Burrata & Tomato</h3>
+                <p>Creamy burrata, heirloom tomatoes, basil and olive oil.</p>
+            </div>
+            <div class="menu-price">R120</div>
+        </div>
+
+    </div>
+
+
+    <div class="menu-content" id="desserts">
+
+        <div class="menu-item">
+            <div>
+                <h3>Warm Chocolate Fondant</h3>
+                <p>Dark chocolate fondant served with vanilla ice cream.</p>
+            </div>
+            <div class="menu-price">R90</div>
+        </div>
+
+        <div class="menu-item">
+            <div>
+                <h3>Crème Brûlée</h3>
+                <p>Classic vanilla custard with a crisp caramel top.</p>
+            </div>
+            <div class="menu-price">R80</div>
+        </div>
+
+        <div class="menu-item">
+            <div>
+                <h3>Malva Pudding</h3>
+                <p>South African classic served warm with vanilla custard.</p>
+            </div>
+            <div class="menu-price">R75</div>
+        </div>
+
+    </div>
+
+
+    <div class="menu-content" id="drinks">
+
+        <div class="menu-item">
+            <div>
+                <h3>Safire Signature</h3>
+                <p>Passionfruit, citrus, mint and sparkling water.</p>
+            </div>
+            <div class="menu-price">R65</div>
+        </div>
+
+        <div class="menu-item">
+            <div>
+                <h3>Fresh Lemonade</h3>
+                <p>Fresh lemon, mint and sparkling water.</p>
+            </div>
+            <div class="menu-price">R55</div>
+        </div>
+
+        <div class="menu-item">
+            <div>
+                <h3>Artisan Coffee</h3>
+                <p>Freshly brewed speciality coffee.</p>
+            </div>
+            <div class="menu-price">R40</div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FEATURED
+========================= -->
+
+<section class="section">
+
+    <div class="section-header">
+
+        <div>
+
+            <p class="section-eyebrow">
+                From our kitchen
+            </p>
+
+            <h2 class="section-title"
+                data-en="A taste of<br><em>Safire.</em>"
+                data-zu="Ukunambitheka kwe<br><em>Safire.</em>"
+                data-af="’n Smaak van<br><em>Safire.</em>">
+
+                A taste of<br>
+                <em>Safire.</em>
+
+            </h2>
+
+        </div>
+
+        <p class="section-intro"
+           data-en="Come hungry. Leave with a favourite."
+           data-zu="Woza ulambile. Hamba nentandokazi entsha."
+           data-af="Kom honger. Vertrek met ’n nuwe gunsteling.">
+
+            Come hungry. Leave with a favourite.
+
+        </p>
+
+    </div>
+
+
+    <div class="food-grid">
+
+        <div class="food-card">
+            <div class="food-card-image food-one"></div>
+
+            <div class="food-card-content">
+                <span>01 · Signature</span>
+                <h3>Fresh & Seasonal</h3>
+            </div>
+        </div>
+
+        <div class="food-card">
+            <div class="food-card-image food-two"></div>
+
+            <div class="food-card-content">
+                <span>02 · Kitchen</span>
+                <h3>Made to Share</h3>
+            </div>
+        </div>
+
+        <div class="food-card">
+            <div class="food-card-image food-three"></div>
+
+            <div class="food-card-content">
+                <span>03 · Favourites</span>
+                <h3>Comfort, Elevated</h3>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     GALLERY
+========================= -->
+
+<section class="section" id="gallery">
+
+    <div class="section-header">
+
+        <div>
+
+            <p class="section-eyebrow"
+               data-en="The Safire Experience"
+               data-zu="Okuhlangenwe Nakho e-Safire"
+               data-af="Die Safire Ervaring">
+
+                The Safire Experience
+
+            </p>
+
+            <h2 class="section-title"
+                data-en="Come for dinner.<br><em>Stay for the feeling.</em>"
+                data-zu="Woza ngesidlo.<br><em>Hlala ngomuzwa.</em>"
+                data-af="Kom vir ete.<br><em>Bly vir die gevoel.</em>">
+
+                Come for dinner.<br>
+                <em>Stay for the feeling.</em>
+
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="gallery">
+
+        <div class="gallery-item gallery-large"></div>
+        <div class="gallery-item gallery-two"></div>
+        <div class="gallery-item gallery-three"></div>
+        <div class="gallery-item gallery-four"></div>
+        <div class="gallery-item gallery-five"></div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     RESERVATION
+========================= -->
+
+<section class="reservation" id="reservation">
+
+    <p class="section-eyebrow"
+       data-en="Reservations"
+       data-zu="Ukubhuka"
+       data-af="Besprekings">
+
+        Reservations
+
+    </p>
+
+    <h2 class="section-title"
+        data-en="Your table<br><em>is waiting.</em>"
+        data-zu="Itafula lakho<br><em>lilindile.</em>"
+        data-af="Jou tafel<br><em>wag.</em>">
+
+        Your table<br>
+        <em>is waiting.</em>
+
+    </h2>
+
+    <p class="reservation-text"
+       data-en="Planning a date night, birthday, family dinner or simply a good meal? Reserve your table at Safire Eats."
+       data-zu="Uhlela usuku lokuthandana, usuku lokuzalwa, isidlo somndeni noma ukudla okuhle nje? Bhuka itafula lakho e-Safire Eats."
+       data-af="Beplan jy ’n afspraakaand, verjaardag, gesinsete of sommer net ’n goeie maaltyd? Bespreek jou tafel by Safire Eats.">
+
+        Planning a date night, birthday, family dinner or simply a good meal?
+        Reserve your table at Safire Eats.
+
+    </p>
+
+    <a href="tel:+27110000000"
+       class="reserve-button"
+       data-en="Call to Reserve"
+       data-zu="Shayela Ukubhuka"
+       data-af="Bel om te Bespreek">
+
+        Call to Reserve
+
+    </a>
+
+</section>
+
+
+<!-- =========================
+     CONTACT + MAP
+========================= -->
+
+<section class="contact" id="contact">
+
+    <div class="contact-info">
+
+        <p class="section-eyebrow"
+           data-en="Find Us"
+           data-zu="Sithole"
+           data-af="Vind Ons">
+
+            Find Us
+
+        </p>
+
+        <h2 class="section-title"
+            data-en="Come<br><em>see us.</em>"
+            data-zu="Woza<br><em>usibone.</em>"
+            data-af="Kom<br><em>kuier.</em>">
+
+            Come<br>
+            <em>see us.</em>
+
+        </h2>
+
+        <p
+            data-en="Safire Eats is situated in Waterfall, Johannesburg — a relaxed destination for lunch, dinner, celebrations and everything in between."
+            data-zu="I-Safire Eats itholakala e-Waterfall, Johannesburg — indawo ekhululekile yesidlo sasemini, isidlo sakusihlwa, imikhosi nokunye."
+            data-af="Safire Eats is in Waterfall, Johannesburg — ’n ontspanne bestemming vir middagete, aandete, vieringe en alles tussenin.">
+
+            Safire Eats is situated in Waterfall, Johannesburg —
+            a relaxed destination for lunch, dinner, celebrations
+            and everything in between.
+
+        </p>
+
+
+        <div class="contact-details">
+
+            <div>
+                <strong>Location</strong>
+                Waterfall<br>
+                Johannesburg<br>
+                South Africa
+            </div>
+
+            <div>
+                <strong>Opening Hours</strong>
+                Mon – Thu: 11:00 – 21:30<br>
+                Fri – Sat: 11:00 – 22:30<br>
+                Sun: 10:00 – 20:00
+            </div>
+
+            <div>
+                <strong>Contact</strong>
+                +27 11 000 0000<br>
+                hello@safireeats.co.za
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="map">
+
+        <iframe
+            src="https://www.google.com/maps?q=Waterfall%20City%2C%20Johannesburg%2C%20South%20Africa&output=embed"
+            loading="lazy"
+            allowfullscreen>
+        </iframe>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <div class="footer-top">
+
+        <a href="#home" class="logo">
+            SAFIRE
+            <small>EATS</small>
+        </a>
+
+        <p>
+            Good food. Beautiful moments. Waterfall.
+        </p>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        <span>
+            © 2026 Safire Eats
+        </span>
+
+        <span>
+            Instagram · Facebook · WhatsApp
+        </span>
+
+        <a href="#home">
+            Back to top ↑
+        </a>
+
+    </div>
+
+</footer>
+
+
+<script>
+
+/* =========================
+   DARK / LIGHT MODE
+========================= */
+
+const themeToggle =
+document.getElementById("themeToggle");
+
+themeToggle.addEventListener("click", () => {
+
+    document.body.classList.toggle("dark");
+
+    if(document.body.classList.contains("dark")) {
+
+        themeToggle.textContent = "☀";
+
+        localStorage.setItem(
+            "safire-theme",
+            "dark"
+        );
+
+    } else {
+
+        themeToggle.textContent = "☾";
+
+        localStorage.setItem(
+            "safire-theme",
+            "light"
+        );
+
+    }
+
+});
+
+
+if(localStorage.getItem("safire-theme") === "dark") {
+
+    document.body.classList.add("dark");
+
+    themeToggle.textContent = "☀";
+
+}
+
+
+/* =========================
+   LANGUAGE SWITCHER
+========================= */
+
+const language =
+document.getElementById("language");
+
+function changeLanguage(lang) {
+
+    document.querySelectorAll("[data-en]").forEach(element => {
+
+        const translation =
+        element.getAttribute("data-" + lang);
+
+        if(translation) {
+
+            element.innerHTML = translation;
+
+        }
+
+    });
+
+    document.documentElement.lang = lang;
+
+    localStorage.setItem(
+        "safire-language",
+        lang
+    );
+
+}
+
+
+language.addEventListener("change", () => {
+
+    changeLanguage(language.value);
+
+});
+
+
+const savedLanguage =
+localStorage.getItem("safire-language") || "en";
+
+language.value = savedLanguage;
+
+changeLanguage(savedLanguage);
+
+
+/* =========================
+   MOBILE MENU
+========================= */
+
+const menuToggle =
+document.getElementById("menuToggle");
+
+const mobileMenu =
+document.getElementById("mobileMenu");
+
+const closeMenu =
+document.getElementById("closeMenu");
+
+menuToggle.addEventListener("click", () => {
+
+    mobileMenu.classList.add("active");
+
+});
+
+closeMenu.addEventListener("click", () => {
+
+    mobileMenu.classList.remove("active");
+
+});
+
+
+document.querySelectorAll(".mobile-menu a")
+.forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        mobileMenu.classList.remove("active");
+
+    });
+
+});
+
+
+/* =========================
+   MENU TABS
+========================= */
+
+const menuTabs =
+document.querySelectorAll(".menu-tab");
+
+const menuContents =
+document.querySelectorAll(".menu-content");
+
+menuTabs.forEach(tab => {
+
+    tab.addEventListener("click", () => {
+
+        menuTabs.forEach(item => {
+
+            item.classList.remove("active");
+
+        });
+
+        menuContents.forEach(content => {
+
+            content.classList.remove("active");
+
+        });
+
+        tab.classList.add("active");
+
+        const target =
+        document.getElementById(
+            tab.dataset.menu
+        );
+
+        target.classList.add("active");
+
+    });
+
+});
+
+
+/* =========================
+   SMOOTH MOBILE NAVIGATION
+========================= */
+
+document.querySelectorAll('a[href^="#"]')
+.forEach(link => {
+
+    link.addEventListener("click", function(e) {
+
+        const target =
+        document.querySelector(
+            this.getAttribute("href")
+        );
+
+        if(target) {
+
+            e.preventDefault();
+
+            target.scrollIntoView({
+                behavior:"smooth"
+            });
+
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
